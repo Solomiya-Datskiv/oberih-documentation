@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OBERIH — IDAD Year 3 · Solomiya Datskiv</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poiret+One&family=Montserrat:wght@400;500;600;700&family=Inter:wght@300;400&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blush:  #F4EFE7;
+      --walnut: #743311;
+      --red:    #a6322c;
+      --cream:  #F4EFE7;
+      --deep:   #111111;
+      --gold:   #e7ae7a;
+      --border: #901A07;
+      --white:  #ffffff;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--cream);
+      color: var(--deep);
+      width: 100%;
+    }
+
+
+    .img-placeholder {
+      background: #f5ddd9;
+      border: 2px dashed #e8c4c0;
+      border-radius: 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: var(--red);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      text-align: center;
+      padding: 10px;
+      width: 100%;
+    }
+    .img-placeholder--dark {
+      background: rgba(255,200,190,0.07);
+      border-color: rgba(255,200,190,0.25);
+      color: rgba(255,200,190,0.55);
+    }
+
+    /* shared utilities */
+    .section-label {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 11px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 24px;
+    }
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .section-header .section-label { margin-bottom: 0; }
+
+    /* section base styles */
+    .section {
+      padding: 48px 40px;
+      border-bottom: 1.5px solid var(--border);
+    }
+    .section--white { background: var(--white); }
+    .section--dark  { background: var(--deep); }
+
+    /* hero */
+    .hero {
+      background: var(--deep);
+      padding: 72px 40px 64px;
+      border-bottom: 1.5px solid var(--border);
+    }
+    .hero__eyebrow {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 10px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .hero__eyebrow::before {
+      content: '';
+      width: 28px;
+      height: 1px;
+      background: var(--red);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .hero__grid {
+      display: grid;
+      grid-template-columns: 1fr 240px;
+      gap: 32px;
+      align-items: start;
+    }
+    @media (max-width: 760px) { .hero__grid { grid-template-columns: 1fr; } }
+
+    .hero__title {
+      font-family: 'Poiret One', serif;
+      font-size: clamp(40px, 7vw, 72px);
+      color: #F4EFE7;
+      line-height: 1.05;
+      margin-bottom: 22px;
+    }
+    .hero__title em { color: var(--red); font-style: normal; }
+    .hero__desc {
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      font-size: 15px;
+      color: rgba(244,239,231,0.65);
+      line-height: 1.85;
+      max-width: 520px;
+      margin-bottom: 36px;
+    }
+    .hero__meta {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px 20px;
+    }
+    @media (max-width: 500px) { .hero__meta { grid-template-columns: 1fr; } }
+    .hero__meta-label {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 9px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(244,239,231,0.38);
+      margin-bottom: 4px;
+    }
+    .hero__meta-value {
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      color: #F4EFE7;
+    }
+
+    .hero__portrait { width: 240px; flex-shrink: 0; }
+    @media (max-width: 760px) { .hero__portrait { width: 100%; max-width: 240px; } }
+    .hero__portrait-img {
+      width: 100%;
+      aspect-ratio: 3/4;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1.5px solid rgba(144,26,7,0.5);
+      margin-bottom: 14px;
+    }
+    .hero__portrait-img img { width:100%; height:100%; object-fit:cover; display:block; }
+    .hero__portrait-name {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700; font-size: 13px; color: #F4EFE7; margin-bottom: 2px;
+    }
+    .hero__portrait-role {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700; font-size: 9px;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      color: var(--red); margin-bottom: 8px;
+    }
+    .hero__portrait-bio {
+      font-family: 'Inter', sans-serif;
+      font-size: 12px; font-weight: 300;
+      color: rgba(244,239,231,0.55); line-height: 1.7;
+    }
+
+    /* stat strip */
+    .stat-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border-bottom: 1.5px solid var(--border);
+    }
+    @media (max-width: 600px) { .stat-strip { grid-template-columns: repeat(2, 1fr); } }
+    .stat-cell { background: var(--deep); padding: 28px 24px; }
+    .stat-cell__num {
+      font-family: 'Poiret One', serif;
+      font-size: 44px; color: var(--red); line-height: 1; margin-bottom: 6px;
+    }
+    .stat-cell__label {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700; font-size: 10px;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      color: rgba(244,239,231,0.45);
+    }
+
+    /* process section */
+    .process-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 48px; align-items: start;
+    }
+    @media (max-width: 720px) { .process-grid { grid-template-columns: 1fr; } }
+
+    .process-h2 {
+      font-family: 'Poiret One', serif;
+      font-size: clamp(28px, 4vw, 42px);
+      color: var(--deep); line-height: 1.15; margin-bottom: 8px;
+    }
+    .timeline {
+      position: relative; padding-left: 28px;
+    }
+    .timeline::before {
+      content: ''; position: absolute; left: 0; top: 6px; bottom: 6px;
+      width: 1px; background: var(--border);
+    }
+    .tl-item { position: relative; margin-bottom: 28px; }
+    .tl-item:last-child { margin-bottom: 0; }
+    .tl-item::before {
+      content: ''; position: absolute; left: -32px; top: 4px;
+      width: 8px; height: 8px; border-radius: 50%; background: var(--red);
+    }
+    .tl-week {
+      font-family: 'Montserrat', sans-serif; font-weight: 700;
+      font-size: 9px; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--red); margin-bottom: 3px;
+    }
+    .tl-title {
+      font-family: 'Montserrat', sans-serif; font-weight: 700;
+      font-size: 13px; color: var(--deep); margin-bottom: 4px;
+    }
+    .tl-desc { font-size: 12px; color: #6b6b6b; line-height: 1.65; }
+
+    .deliverables-card {
+      background: var(--white); border: 1.5px solid var(--border);
+      border-radius: 8px; padding: 24px; margin-top: 24px;
+    }
+    .deliverables-card__title {
+      font-family: 'Montserrat', sans-serif; font-weight: 700;
+      font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--red); margin-bottom: 12px;
+    }
+    .deliverables-card p { font-size: 12px; color: #5a5a5a; line-height: 1.75; }
+
+    .academic-card {
+      background: var(--white); border: 1.5px solid var(--border);
+      border-left: 4px solid var(--red);
+      border-radius: 0 8px 8px 0; padding: 18px 20px; margin-top: 14px;
+    }
+    .academic-card__title {
+      font-family: 'Montserrat', sans-serif; font-weight: 700;
+      font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--red); margin-bottom: 8px;
+    }
+    .academic-card p { font-size: 12px; color: #5a5a5a; line-height: 1.75; }
+
+    /* user roles */
+    .roles-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      max-width: 1200px;
+      margin: 0 auto;    
+      justify-content: center;
+    }
+    @media (max-width: 720px) { .roles-grid { grid-template-columns: 1fr; } }
+
+    .role-card {
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      max-width: 460px; 
+      margin: 0 auto;     
+    }
+    .role-card__header {
+      background: var(--deep);
+      padding: 20px 22px 18px;
+    }
+    .role-card__number {
+      font-family: 'Poiret One', serif;
+      font-size: 36px;
+      color: var(--red);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .role-card__title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      color: #F4EFE7;
+      margin-bottom: 4px;
+    }
+    .role-card__subtitle {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 9px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: rgba(244,239,231,0.4);
+    }
+    .role-card__body {
+      background: var(--white);
+      padding: 20px 22px;
+    }
+    .role-card__body--image {
+      padding: 0;
+    }
+    .section-label {
+      margin-bottom: 40px;
+    }
+    .role-card__body--image img {
+      width: 100%;
+      height: auto;
+      display: block;
+      aspect-ratio: 210 / 297;
+      object-fit: cover;
+    }
+
+    /* mood board grid */
+    .moodboard-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 640px) { .moodboard-grid { grid-template-columns: repeat(2, 1fr); } }
+
+    .moodboard-cell {
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1.5px solid var(--border);
+      aspect-ratio: 1.5 / 1;
+    }
+    .moodboard-cell img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+    }
+    .moodboard-cell--wide {
+      grid-column: span 2;
+      aspect-ratio: 2 / 1;
+    }
+    .moodboard-cell--tall {
+      grid-row: span 2;
+      aspect-ratio: auto;
+    }
+
+    /* wireframes */
+    .wireframes-intro {
+      font-size: 13px;
+      font-weight: 300;
+      color: #6b6b6b;
+      line-height: 1.7;
+      max-width: 600px;
+      margin-bottom: 32px;
+    }
+    .wireframe-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    @media (max-width: 640px) { .wireframe-pair { grid-template-columns: 1fr; } }
+    .wireframe-pair:last-child { margin-bottom: 0; }
+
+    .wf-cell {
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .wf-cell__label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .wf-cell__page {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--deep);
+    }
+    .wf-cell__tag {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 9px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 3px;
+    }
+    .wf-cell__tag--lofi {
+      background: rgba(17,17,17,0.07);
+      color: var(--deep);
+    }
+    .wf-cell__tag--hifi {
+      background: rgba(144,26,7,0.1);
+      color: var(--red);
+    }
+    .wf-cell__img {
+      width: 100%;
+      aspect-ratio: 16/8;
+      overflow: hidden;
+      background: #f5f5f0;
+    }
+    .wf-cell__img img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+    }
+
+    /* logo / palette / typography / brand in action */
+    .logo-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+    }
+    @media (max-width: 860px) { .logo-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 520px) { .logo-grid { grid-template-columns: 1fr; } }
+
+    .logo-box {
+      background: var(--white); border: 1.5px solid var(--border);
+      border-radius: 8px; padding: 20px 16px;
+    }
+    .logo-box__header {
+      font-family: 'Montserrat', sans-serif; font-weight: 700;
+      font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase;
+      color: var(--red); padding-bottom: 10px;
+      border-bottom: 1px solid var(--border); margin-bottom: 16px;
+    }
+    .logo-box__preview {
+      display: flex; align-items: center; justify-content: center;
+      min-height: 80px; margin-bottom: 14px;
+    }
+    .logo-wordmark {
+      font-family: 'Poiret One', serif; font-size: 28px;
+      letter-spacing: 3px; color: var(--deep);
+    }
+    .logo-submark {
+      width: 58px; height: 58px; border-radius: 50%;
+      border: 2.5px solid var(--red);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Poiret One', serif; font-size: 22px; color: var(--red);
+    }
+    .logo-icon-circle {
+      width: 58px; height: 58px; border-radius: 50%;
+      background: var(--red);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .usage-pill {
+      background: var(--cream); border: 1px solid var(--border);
+      border-radius: 4px; padding: 8px 10px;
+      display: flex; gap: 8px; align-items: flex-start;
+    }
+    .usage-pill__badge {
+      font-family: 'Montserrat', sans-serif; font-weight: 700;
+      font-size: 9px; letter-spacing: 1px; text-transform: uppercase;
+      color: var(--white); background: var(--red);
+      padding: 2px 7px; border-radius: 3px; flex-shrink: 0; margin-top: 1px;
+    }
+    .usage-pill__text { font-size: 11px; color: var(--walnut); line-height: 1.55; }
+
+    .palette-wrap {
+      display: grid; grid-template-columns: 190px 1fr; gap: 40px; align-items: start;
+    }
+    @media (max-width: 680px) { .palette-wrap { grid-template-columns: 1fr; } }
+    .palette-note p { font-size: 13px; color: var(--walnut); line-height: 1.65; }
+    .palette-note p + p { margin-top: 14px; }
+    .palette-note strong {
+      font-family: 'Montserrat', sans-serif; font-weight: 700;
+      font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase;
+      color: var(--deep); display: block; margin-bottom: 3px;
+    }
+    .swatches { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
+    @media (max-width: 580px) { .swatches { grid-template-columns: repeat(3, 1fr); } }
+    .swatch {
+      border-radius: 6px; height: 96px; display: flex; align-items: flex-end; padding: 8px;
+    }
+    .swatch__hex {
+      font-family: 'Montserrat', sans-serif; font-size: 9px; font-weight: 600; letter-spacing: 0.5px;
+    }
+    .swatch-names {
+      display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin-top: 10px;
+    }
+    @media (max-width: 580px) { .swatch-names { grid-template-columns: repeat(3, 1fr); } }
+    .swatch-name {
+      font-family: 'Montserrat', sans-serif; font-size: 9px; font-weight: 700;
+      letter-spacing: 1px; text-transform: uppercase; color: var(--red); text-align: center;
+    }
+
+    .font-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    @media (max-width: 680px) { .font-grid { grid-template-columns: 1fr; } }
+    .font-box {
+      background: var(--white); border: 1.5px solid var(--border);
+      border-radius: 8px; padding: 22px;
+    }
+    .font-box__role {
+      font-family: 'Montserrat', sans-serif; font-weight: 700;
+      font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--red); margin-bottom: 4px;
+    }
+    .font-box__name {
+      font-family: 'Montserrat', sans-serif; font-weight: 700;
+      font-size: 16px; color: var(--deep); margin-bottom: 14px;
+      text-transform: uppercase; letter-spacing: 1px;
+    }
+
+    .brand-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 680px) { .brand-grid { grid-template-columns: 1fr; } }
+    .insta-mock {
+      background: var(--white); border: 1.5px solid var(--border);
+      border-radius: 8px; overflow: hidden;
+    }
+    .insta-mock__img {
+      min-height: 164px; display: flex; align-items: center;
+      justify-content: center; overflow: hidden;
+    }
+    .insta-mock__img img { width:100%; height:164px; object-fit:cover; display:block; }
+    .website-mock {
+      background: var(--white); border: 1.5px solid var(--border);
+      border-radius: 8px; overflow: hidden;
+    }
+
+    .full-width-banner { width: 100%; height: auto; display: block; }
+
+    /* mockup rows */
+    .mockup-row-title {
+      font-family: 'Montserrat', sans-serif; font-weight: 700;
+      font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--red); margin-bottom: 14px; margin-top: 36px;
+    }
+    .mockup-row-title:first-of-type { margin-top: 0; }
+    .mockup-row {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 8px;
+    }
+    .mockup-row--3 { grid-template-columns: repeat(3, 1fr); }
+    @media (max-width: 760px) {
+      .mockup-row { grid-template-columns: repeat(2, 1fr); }
+      .mockup-row--3 { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 480px) {
+      .mockup-row { grid-template-columns: 1fr; }
+      .mockup-row--3 { grid-template-columns: 1fr; }
+    }
+    .mockup-img {
+      width: 100%; aspect-ratio: 4/4;
+      border-radius: 6px; overflow: hidden; border: 1.5px solid var(--border);
+    }
+    .mockup-img img { width:100%; height:100%; object-fit:cover; display:block; }
+    .mockup-img--square { aspect-ratio: 1/1; }
+
+    /* links section */
+    .links-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    @media (max-width: 600px) { .links-grid { grid-template-columns: 1fr; } }
+
+    .link-card {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      padding: 22px;
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color 0.2s;
+    }
+    .link-card:hover { border-color: var(--red); }
+    .link-card__icon {
+      width: 36px; height: 36px;
+      border-radius: 6px;
+      background: rgba(144,26,7,0.08);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 4px;
+    }
+    .link-card__type {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 9px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--red);
+    }
+    .link-card__title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--deep);
+    }
+    .link-card__desc {
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      font-weight: 300;
+      color: #6b6b6b;
+      line-height: 1.6;
+      flex: 1;
+    }
+    .link-card__arrow {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 11px;
+      color: var(--red);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    /* team bios */
+    .team-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    @media (max-width: 640px) { .team-grid { grid-template-columns: 1fr; } }
+
+    .bio-card {
+      background: var(--white); border: 1.5px solid var(--border);
+      border-radius: 8px; padding: 24px;
+      display: grid; grid-template-columns: 72px 1fr;
+      gap: 18px; align-items: start;
+    }
+    .bio-card__avatar {
+      width: 72px; height: 72px; border-radius: 50%;
+      overflow: hidden; border: 2px solid var(--border); flex-shrink: 0;
+    }
+    .bio-card__avatar img { width:100%; height:100%; object-fit:cover; display:block; }
+    .bio-card__initials {
+      width: 72px; height: 72px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Poiret One', serif; font-size: 22px; letter-spacing: 1px;
+    }
+    .bio-card__name {
+      font-family: 'Montserrat', sans-serif; font-weight: 700;
+      font-size: 14px; color: var(--deep); margin-bottom: 2px;
+    }
+    .bio-card__role {
+      font-family: 'Montserrat', sans-serif; font-weight: 700;
+      font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase;
+      color: var(--red); margin-bottom: 10px;
+    }
+    .bio-card__text { font-size: 12px; color: #5a5a5a; line-height: 1.75; margin-bottom: 12px; }
+    .bio-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+    .bio-tag {
+      font-family: 'Montserrat', sans-serif; font-size: 9px; font-weight: 700;
+      letter-spacing: 1px; text-transform: uppercase; padding: 4px 10px; border-radius: 3px;
+    }
+    .bio-tag--red  { background: rgba(144,26,7,0.1); color: var(--red); }
+    .bio-tag--grey { background: rgba(17,17,17,0.07); color: var(--deep); }
+
+    /* credit bar and footer */
+    .credit-bar {
+      background: var(--deep); padding: 10px 40px; text-align: center;
+      font-family: 'Montserrat', sans-serif; font-size: 9px; font-weight: 700;
+      letter-spacing: 2px; text-transform: uppercase; color: rgba(244,239,231,0.35);
+    }
+    .footer {
+      background: var(--deep); padding: 32px 40px;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 20px;
+      border-top: 1.5px solid rgba(144,26,7,0.3);
+    }
+    .footer__logo {
+      font-family: 'Poiret One', serif;
+      font-size: 30px; letter-spacing: 3px; color: var(--cream);
+    }
+    .footer__sub {
+      font-family: 'Montserrat', sans-serif; font-size: 9px; font-weight: 700;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      color: rgba(244,239,231,0.3); margin-top: 4px;
+    }
+    .footer__links { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-block; font-family: 'Montserrat', sans-serif;
+      font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+      padding: 11px 22px; border-radius: 4px; text-decoration: none;
+      border: 1.5px solid rgba(244,239,231,0.35); color: var(--cream);
+    }
+    .btn--solid { background: var(--red); border-color: var(--red); }
+  </style>
+</head>
+<body>
+
+
+  <!-- hero -->
+  <div class="hero">
+    <div class="hero__eyebrow">SETU Carlow | Interactive Digital Art and Design | Year 3 Project</div>
+    <div class="hero__grid">
+
+      <div>
+        <h1 class="hero__title">OBERIH<br><em>Documentation</em></h1>
+        <p class="hero__desc">
+          Interactive digital experience for an accessories brand: exploring cultural heritage, contemporary design and storytelling.
+        </p>
+        <div class="hero__meta">
+          <div>
+            <div class="hero__meta-label">Student</div>
+            <div class="hero__meta-value">Solomiya Datskiv · C00301892</div>
+          </div>
+          <div>
+            <div class="hero__meta-label">Course</div>
+            <div class="hero__meta-value">Interactive Digital Art &amp; Design</div>
+          </div>
+          <div>
+            <div class="hero__meta-label">Duration</div>
+            <div class="hero__meta-value">12 Weeks · Jan–Apr 2026</div>
+          </div>
+          <div>
+            <div class="hero__meta-label">Supervisor</div>
+            <div class="hero__meta-value">Anita Dice</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__portrait">
+        <div class="hero__portrait-img">
+          <img src="images/solomiya-image.jpg" alt="Solomiya Datskiv" />
+        </div>
+        <div class="hero__portrait-name">Solomiya Datskiv</div>
+        <div class="hero__portrait-role">Designer / Developer</div>
+        <div class="hero__portrait-bio">
+          Created the full brand identity, UI/UX design, product photography, and front-end development of the OBERIH website.
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- stats strip -->
+  <div class="stat-strip">
+    <div class="stat-cell">
+      <div class="stat-cell__num">5+</div>
+      <div class="stat-cell__label">Website Pages</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-cell__num">8</div>
+      <div class="stat-cell__label">Jewellery Products</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-cell__num">30+</div>
+      <div class="stat-cell__label">Product Photos</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-cell__num">12</div>
+      <div class="stat-cell__label">Weeks of Work</div>
+    </div>
+  </div>
+
+
+  <!-- process + timeline -->
+  <section class="section section--white">
+    <p class="section-label">Process</p>
+    <div class="process-grid">
+
+      <div>
+        <h2 class="process-h2">12 weeks</h2>
+        <p style="font-size:13px;font-weight:300;color:#6b6b6b;line-height:1.7;margin-top:12px;margin-bottom:24px;">
+          From competitor research and brand concept through to a fully tested, responsive website — documented with weekly diary entries and daily Git commits.
+        </p>
+        <div class="deliverables-card">
+          <div class="deliverables-card__title">Key deliverables</div>
+          <p>Planning document · Requirements spec · 2× progress presentations · Logo design · Brand identity system · Low-fi wireframes · High-fi Figma mockups · Product photography · Responsive website · Weekly diary with daily commits</p>
+        </div>
+        <div class="academic-card">
+          <div class="academic-card__title">Academic context</div>
+          <p>Final-year project for IDAD (Interactive Digital Art &amp; Design), SETU Carlow, submitted April 2026. AI (Claude) used for planning assistance — all design, research, and development completed independently.</p>
+        </div>
+      </div>
+
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-week">Weeks 1–3</div>
+          <div class="tl-title">Planning &amp; Research</div>
+          <div class="tl-desc">Competitor analysis of 6 brands, brand concept development, target audience definition, site map, and mood boards.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-week">Weeks 4–6</div>
+          <div class="tl-title">Identity &amp; Design</div>
+          <div class="tl-desc">15+ logo sketches, 3 digitised, finalized in Illustrator. Complete brand identity system, low and high-fidelity Figma mockups for all 5 pages.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-week">Weeks 7–9</div>
+          <div class="tl-title">Development</div>
+          <div class="tl-desc">HTML structure, CSS Grid/Flexbox responsive layout, JavaScript for galleries and mobile menu, contact form integration via EmailJS.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-week">Weeks 10–11</div>
+          <div class="tl-title">Testing &amp; Refinement</div>
+          <div class="tl-desc">Cross-browser testing, device testing, WCAG accessibility, image optimisation, bug fixes.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-week">Week 12</div>
+          <div class="tl-title">Documentation &amp; Submission</div>
+          <div class="tl-desc">Project report, technical guide, diary compilation, and final submission.</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- user roles / personas -->
+  <section class="section">
+    <p class="section-label">User Roles</p>
+    <div class="roles-grid">
+
+      <div class="role-card">
+        <div class="role-card__header">
+          <div class="role-card__number">01</div>
+          <div class="role-card__subtitle">Discovery</div>
+        </div>
+        <div class="role-card__body role-card__body--image">
+          <img src="images/persona1.png" alt="User Persona 1">
+        </div>
+      </div>
+
+      <div class="role-card">
+        <div class="role-card__header">
+          <div class="role-card__number">02</div>
+          <div class="role-card__subtitle">Exploration</div>
+        </div>
+        <div class="role-card__body role-card__body--image">
+          <img src="images/persona2.png" alt="User Persona 2">
+        </div>
+      </div>
+
+      <div class="role-card">
+        <div class="role-card__header">
+          <div class="role-card__number">03</div>
+          <div class="role-card__subtitle">Loyalty</div>
+        </div>
+        <div class="role-card__body role-card__body--image">
+          <img src="images/persona3.png" alt="User Persona 3">
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- mood board -->
+  <section class="section section--white">
+    <p class="section-label">Mood Board &amp; Aesthetic Research</p>
+    <p style="font-size:13px;font-weight:300;color:#6b6b6b;line-height:1.7;max-width:600px;margin-bottom:28px;">
+      Visual research carried out in Weeks 1–3 to define the aesthetic direction — drawing from Ukrainian folk art, contemporary jewellery brands, editorial photography, and dark luxury e-commerce.
+    </p>
+
+    <div class="moodboard-grid">
+      <div class="moodboard-cell">
+        <img src="images/mood-1.png" alt="mood board" loading="lazy" />
+      </div>
+      <div class="moodboard-cell">
+        <img src="images/mood-2.png" alt="mood board" loading="lazy" />
+      </div>
+      <div class="moodboard-cell">
+        <img src="images/mood-3.png" alt="mood board" loading="lazy" />
+      </div>
+      <div class="moodboard-cell">
+        <img src="images/mood-4.png" alt="mood board" loading="lazy" />
+      </div>
+      <div class="moodboard-cell">
+        <img src="images/mood-5.png" alt="mood board" loading="lazy" />
+      </div>
+      <div class="moodboard-cell">
+        <img src="images/mood-6.png" alt="mood board" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+
+  <!-- full width banner image -->
+  <img src="images/banner-image.png" alt="OBERIH brand banner" class="full-width-banner" loading="lazy" />
+
+  <!-- logo system -->
+  <section class="section">
+    <p class="section-label">Logo System</p>
+    <div class="logo-grid">
+
+      <div class="logo-box">
+        <div class="logo-box__header">Primary logo</div>
+        <div class="logo-box__preview">
+          <img src="images/logo-primary.svg" alt="OBERIH primary logo" style="max-height:60px;" />
+        </div>
+        <div class="usage-pill">
+          <span class="usage-pill__badge">Usage</span>
+          <span class="usage-pill__text">Use first wherever space allows — websites, footers, stationery, signage.</span>
+        </div>
+      </div>
+
+      <div class="logo-box">
+        <div class="logo-box__header">Secondary logo</div>
+        <div class="logo-box__preview">
+          <img src="images/logo-secondary.svg" alt="OBERIH secondary logo" style="max-height:60px;" />
+        </div>
+        <div class="usage-pill">
+          <span class="usage-pill__badge">Usage</span>
+          <span class="usage-pill__text">When the primary logo doesn't fit — websites, printed materials.</span>
+        </div>
+      </div>
+
+      <div class="logo-box">
+        <div class="logo-box__header">Submark logo</div>
+        <div class="logo-box__preview">
+          <img src="images/logo-submark.svg" alt="OBERIH submark" style="max-height:60px;" />
+        </div>
+        <div class="usage-pill">
+          <span class="usage-pill__badge">Usage</span>
+          <span class="usage-pill__text">Small-scale — favicons, product tags, embossing, tight spaces.</span>
+        </div>
+      </div>
+
+      <div class="logo-box">
+        <div class="logo-box__header">Logo mark / Icon</div>
+        <div class="logo-box__preview">
+          <img src="images/logo-icon.svg" alt="OBERIH icon" style="max-height:60px;" />
+        </div>
+        <div class="usage-pill">
+          <span class="usage-pill__badge">Usage</span>
+          <span class="usage-pill__text">Social media profiles, stamps, icons — when other variations won't fit.</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- colour palette -->
+  <section class="section section--white">
+    <p class="section-label">Colour Palette</p>
+    <div class="palette-wrap">
+      <div class="palette-note">
+        <p><strong>CMYK</strong>Used in all printed materials — packaging, tags, stationery.</p>
+        <p><strong>RGB / HEX</strong>Used on screen — website, social media, digital assets.</p>
+      </div>
+      <div>
+        <div class="swatches">
+          <div class="swatch" style="background:#F4EFE7;border:1px solid #a6322c;">
+            <span class="swatch__hex" style="color:#a6322c;">#F4EFE7</span>
+          </div>
+          <div class="swatch" style="background:#000000;border:1px solid #a6322c;">
+            <span class="swatch__hex" style="color:rgba(255,200,190,0.65);">#000000</span>
+          </div>
+          <div class="swatch" style="background:#901A07;border:1px solid #901A07;">
+            <span class="swatch__hex" style="color:#F4EFE7;">#901A07</span>
+          </div>
+          <div class="swatch" style="background:#6F7458;">
+            <span class="swatch__hex" style="color:rgba(255,200,190,0.55);">#6F7458</span>
+          </div>
+          <div class="swatch" style="background:#111111;border:1px solid #a6322c;">
+            <span class="swatch__hex" style="color:rgba(255,200,190,0.65);">#111111</span>
+          </div>
+        </div>
+        <div class="swatch-names">
+          <div class="swatch-name">Background</div>
+          <div class="swatch-name">Primary text</div>
+          <div class="swatch-name">Accent</div>
+          <div class="swatch-name">Secondary accent</div>
+          <div class="swatch-name">Card / Section</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- typography -->
+  <section class="section">
+    <p class="section-label">Typography</p>
+    <div class="font-grid">
+
+      <div class="font-box">
+        <div class="font-box__role">Primary Font</div>
+        <div class="font-box__name">Poiret One</div>
+        <div style="font-family:'Poiret One',serif;font-size:26px;color:#502a16;margin-bottom:12px;letter-spacing:1px;">OBERIH</div>
+        <div style="font-family:'Poiret One',serif;font-size:12px;color:#743311;line-height:1.75;">
+          ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789
+        </div>
+      </div>
+
+      <div class="font-box">
+        <div class="font-box__role">Secondary Font</div>
+        <div class="font-box__name">Montserrat</div>
+        <div style="font-family:'Montserrat',sans-serif;font-weight:600;font-size:17px;color:#502a16;margin-bottom:12px;">Featured Collection</div>
+        <div style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:500;color:#743311;line-height:1.75;">
+          ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>Weights: 400 · 500 · 600 · 700
+        </div>
+      </div>
+
+      <div class="font-box">
+        <div class="font-box__role">Body / Complementary</div>
+        <div class="font-box__name">Inter</div>
+        <div style="font-family:'Inter',sans-serif;font-weight:300;font-size:13px;color:#502a16;line-height:1.75;margin-bottom:12px;">
+          Each piece is handcrafted using traditional bead-weaving techniques.
+        </div>
+        <div style="font-family:'Inter',sans-serif;font-size:11px;font-weight:400;color:#743311;line-height:1.75;">
+          ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>Weights: 300 · 400
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- brand in action — screenshots of the live website -->
+  <section class="section">
+    <div class="section-header">
+      <p class="section-label">Brand in Action</p>
+      <a href="https://YOUR-WEBSITE-URL.com" target="_blank"
+         style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:10px;
+                letter-spacing:1.5px;text-transform:uppercase;color:#F4EFE7;
+                background:#901A07;padding:9px 18px;border-radius:4px;text-decoration:none;">
+        Visit Website ↗
+      </a>
+    </div>
+    <div class="brand-grid">
+
+      <div class="insta-mock">
+        <div class="insta-mock__img" style="background:#a6322c;">
+          <img src="images/screen1.png" alt="jewellery product" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;" />
+        </div>
+      </div>
+
+      <div class="insta-mock">
+        <div class="insta-mock__img" style="background:#a6322c;">
+          <img src="images/screen2.png" alt="jewellery product" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;" />
+        </div>
+      </div>
+
+      <div class="website-mock">
+        <div class="insta-mock__img" style="background:#a6322c;">
+          <img src="images/screen3.png" alt="jewellery product" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;" />
+        </div>
+      </div>
+
+      <div class="insta-mock">
+        <div class="insta-mock__img" style="background:#a6322c;">
+          <img src="images/screen4.png" alt="jewellery product" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;" />
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- wireframes — low to high fidelity -->
+  <section class="section section--white">
+    <p class="section-label">Wireframes — Low-fi to High-fi</p>
+    <p class="wireframes-intro">
+      Each page started as a low-fidelity wireframe before being refined into a high-fidelity Figma mockup. Here are examples to showcase my progress:
+    </p>
+
+    <div class="wireframe-pair">
+      <div class="wf-cell">
+        <div class="wf-cell__label">
+          <span class="wf-cell__page">Design Specifications</span>
+        </div>
+        <div class="wf-cell__img">
+          <img src="images/wireframe-1.png" alt="homepage wireframe" loading="lazy" />
+        </div>
+      </div>
+      <div class="wf-cell">
+        <div class="wf-cell__label">
+          <span class="wf-cell__page">Low Fidelity Website Wireframes</span>
+        </div>
+        <div class="wf-cell__img">
+          <img src="images/wireframe-2.png" alt="homepage wireframe" loading="lazy" />
+        </div>
+      </div>
+    </div>
+
+    <div class="wireframe-pair">
+      <div class="wf-cell">
+        <div class="wf-cell__label">
+          <span class="wf-cell__page">Medium Fidelity Website Wireframes</span>
+        </div>
+        <div class="wf-cell__img">
+          <img src="images/wireframe-3.png" alt="homepage wireframe" loading="lazy" />
+        </div>
+      </div>
+      <div class="wf-cell">
+        <div class="wf-cell__label">
+          <span class="wf-cell__page">High Fidelity Website Wireframes</span>
+        </div>
+        <div class="wf-cell__img">
+          <img src="images/wireframe-4.png" alt="homepage wireframe" loading="lazy" />
+        </div>
+      </div>
+    </div>
+
+    <div class="wireframe-pair">
+      <div class="wf-cell">
+        <div class="wf-cell__label">
+          <span class="wf-cell__page">High Fidelity Website Wireframes - Dark Theme</span>
+        </div>
+        <div class="wf-cell__img">
+          <img src="images/wireframe-5.png" alt="homepage wireframe" loading="lazy" />
+        </div>
+      </div>
+      <div class="wf-cell">
+        <div class="wf-cell__label">
+          <span class="wf-cell__page">Posters, Business Cards and Assets</span>
+        </div>
+        <div class="wf-cell__img">
+          <img src="images/wireframe-6.png" alt="homepage wireframe" loading="lazy" />
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+
+  <!-- design mockups -->
+  <section class="section">
+    <p class="section-label">Design Mockups</p>
+
+    <p class="mockup-row-title">Poster Mockups</p>
+    <div class="mockup-row">
+      <div class="mockup-img"><img src="images/poster1.png" alt="poster mockup" /></div>
+      <div class="mockup-img"><img src="images/poster2.png" alt="poster mockup" /></div>
+      <div class="mockup-img"><img src="images/poster3.png" alt="poster mockup" /></div>
+      <div class="mockup-img"><img src="images/poster4.png" alt="poster mockup" /></div>
+      <div class="mockup-img"><img src="images/poster5.png" alt="poster mockup" /></div>
+      <div class="mockup-img"><img src="images/poster6.png" alt="poster mockup" /></div>
+      <div class="mockup-img"><img src="images/poster7.png" alt="poster mockup" /></div>
+    </div>
+
+    <p class="mockup-row-title">Technology Mockups</p>
+    <div class="mockup-row mockup-row--3">
+      <div class="mockup-img"><img src="images/laptop-mockup.png" alt="laptop mockup" /></div>
+      <div class="mockup-img"><img src="images/ipad-mockup.png" alt="ipad mockup" /></div>
+      <div class="mockup-img"><img src="images/phone-mockup.png" alt="phone mockup" /></div>
+    </div>
+
+    <p class="mockup-row-title">Business Card Mockups</p>
+    <div class="mockup-row mockup-row--3">
+      <div class="mockup-img mockup-img--square"><img src="images/b-card-2.png" alt="business card" loading="lazy" /></div>
+      <div class="mockup-img mockup-img--square"><img src="images/thank-you-card.png" alt="thank you card" loading="lazy" /></div>
+      <div class="mockup-img mockup-img--square"><img src="images/b-card-1.png" alt="business card" loading="lazy" /></div>
+    </div>
+  </section>
+
+
+  <!-- project documents / links -->
+  <section class="section section--white">
+    <p class="section-label">Project Documents</p>
+    <div class="links-grid">
+
+      <a href="https://setuo365-my.sharepoint.com/:b:/g/personal/c00301892_setu_ie/IQBobn9-vfDPT6k1N4lgeaSyAQuqPx1_QBad25ulbUHdb2E?e=YzZ2S1"
+         target="_blank" class="link-card">
+        <div class="link-card__icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#901A07" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
+          </svg>
+        </div>
+        <div class="link-card__type">Research Document</div>
+        <div class="link-card__title">Planning &amp; Research</div>
+        <div class="link-card__desc">Week 3 deliverable: project timeline, competitor analysis, technology justification, site map, mood boards.</div>
+        <div class="link-card__arrow">Open document ↗</div>
+      </a>
+
+      <a href="https://setuo365-my.sharepoint.com/:b:/g/personal/c00301892_setu_ie/IQAEN6E9e9-RRZfvA0LFxGmZAVuK2MdakVWOOuREGdpAhow?e=AB8IVe"
+         target="_blank" class="link-card">
+        <div class="link-card__icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#901A07" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
+          </svg>
+        </div>
+        <div class="link-card__type">Research Document</div>
+        <div class="link-card__title">Requirements &amp; Specifications</div>
+        <div class="link-card__desc">Week 6 deliverable: business overview, project objectives, user roles, functional requirements, concept.</div>
+        <div class="link-card__arrow">Open document ↗</div>
+      </a>
+
+      <a href="https://setuo365-my.sharepoint.com/:f:/g/personal/c00301892_setu_ie/IgBi-FbBfr7USpEJ-bwHETImAZNREOc08JlzpQALeBSep3A?e=iNsjZN"
+         target="_blank" class="link-card">
+        <div class="link-card__icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#901A07" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+          </svg>
+        </div>
+        <div class="link-card__type">OneDrive Folder</div>
+        <div class="link-card__title">Project Files + Assets</div>
+        <div class="link-card__desc">Full project folder: Figma files, photography, wireframes, all submitted documents.</div>
+        <div class="link-card__arrow">Open folder ↗</div>
+      </a>
+
+    </div>
+  </section>
+
+
+  <!-- team -->
+  <section class="section">
+    <p class="section-label">The Team</p>
+    <div class="team-grid">
+
+      <div class="bio-card">
+        <div>
+          <div class="bio-card__avatar">
+            <img src="images/logo-submark.svg" alt="Solomiya Datskiv" />
+          </div>
+        </div>
+        <div>
+          <div class="bio-card__name">Solomiya Datskiv</div>
+          <div class="bio-card__role">Designer / Developer · C00301892</div>
+          <div class="bio-card__text">
+            Year 3 student of Interactive Digital Art &amp; Design at SETU Carlow. Responsible for brand identity, UI/UX design, photography, and full front-end development of the OBERIH website.
+          </div>
+          <div class="bio-tags">
+            <span class="bio-tag bio-tag--red">Figma</span>
+            <span class="bio-tag bio-tag--red">HTML/CSS/JS</span>
+            <span class="bio-tag bio-tag--grey">Adobe Creative Suite</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="bio-card">
+        <div>
+          <div class="bio-card__avatar">
+            <img src="images/logo-submark.svg" alt="Sofia Pankiv" />
+          </div>
+        </div>
+        <div>
+          <div class="bio-card__name">Sofia Pankiv</div>
+          <div class="bio-card__role">Jewellery Maker</div>
+          <div class="bio-card__text">
+            An independent Ukrainian maker. Creates jewellery using hand-selected glass beads, inspired by geometric patterns from Ukrainian folk art. Products used with permission.
+          </div>
+          <div class="bio-tags">
+            <span class="bio-tag bio-tag--grey">Bead-weaving</span>
+            <span class="bio-tag bio-tag--grey">Folk patterns</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- credit bar -->
+  <div class="credit-bar">
+    SETU Carlow &nbsp;·&nbsp; Year 3 &nbsp;·&nbsp; IDAD &nbsp;·&nbsp; Solomiya Datskiv &nbsp;·&nbsp; C00301892 &nbsp;·&nbsp; 2026
+  </div>
+
+
+  <!-- footer -->
+  <footer class="footer">
+    <div>
+      <div class="footer__logo">OBERIH</div>
+      <div class="footer__sub">Brand Guidelines &nbsp;·&nbsp; Documentation Site</div>
+    </div>
+    <div class="footer__links">
+      <a href="#" target="_blank" class="btn">Visit Website ↗</a>
+      <a href="#" target="_blank" class="btn btn--solid">View Project ↗</a>
+    </div>
+  </footer>
+
+
+</body>
+</html>
